@@ -29,6 +29,17 @@
     '.intro .rise{animation:rise .95s cubic-bezier(.2,.9,.25,1.12) .28s both}',
     '.intro .star{animation:pop .6s cubic-bezier(.3,1.5,.5,1) 1.05s both}',
     '.intro .l{animation:letter .65s cubic-bezier(.2,.8,.2,1) calc(1.0s + var(--i) * .07s) both}',
+    /* idle: the star rocks gently with the boat, and a glare sweeps across the sail every 4s */
+    '.idle .star{animation:rock 4.4s ease-in-out var(--idle-delay,0s) infinite}',
+    '.intro.idle .star{animation:pop .6s cubic-bezier(.3,1.5,.5,1) 1.05s both,rock 4.4s ease-in-out var(--idle-delay,0s) infinite}',
+    '.glare{transform:translateX(20px) skewX(-20deg)}',
+    '.idle .glare{animation:glare 4s cubic-bezier(.45,0,.55,1) var(--idle-delay,0s) infinite}',
+    '@keyframes rock{0%,100%{transform:rotate(0)}25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}',
+    '@keyframes glare{0%{transform:translateX(20px) skewX(-20deg)}30%,100%{transform:translateX(300px) skewX(-20deg)}}',
+    /* spin: after the intro, the star spins in the sail (used while a review loads) */
+    '.intro.spin .star{animation:pop .6s cubic-bezier(.3,1.5,.5,1) 1.05s both,starspin 1.2s cubic-bezier(.45,.05,.55,.95) 1.7s infinite}',
+    '.spin:not(.intro) .star{animation:starspin 1.2s cubic-bezier(.45,.05,.55,.95) infinite}',
+    '@keyframes starspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}',
     /* idle: a boat resting on the water */
     '.idle .bob{animation:bob 4.4s ease-in-out var(--idle-delay,0s) infinite}',
     '.idle .sw1{animation:sway 5.2s ease-in-out var(--idle-delay,0s) infinite}',
@@ -49,7 +60,12 @@
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vbw + ' ' + H + '" role="img" aria-label="Draft">';
     s += '<defs><mask id="' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="' + vbw + '" height="' + H + '">' +
          '<rect width="' + vbw + '" height="' + H + '" fill="#fff"/><path class="star" fill="#000" d="' + P.star + '"/></mask></defs>';
-    s += '<g class="bob"><g class="rise"><path mask="url(#' + id + ')" d="' + P.sail_solid + '"/></g></g>';
+    s += '<defs><clipPath id="' + id + 'c"><path d="' + P.sail_solid + '"/></clipPath>' +
+         '<linearGradient id="' + id + 'g" x1="0" x2="1" y1="0" y2="0">' +
+         '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/>' +
+         '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+    s += '<g class="bob"><g class="rise"><path mask="url(#' + id + ')" d="' + P.sail_solid + '"/>' +
+         '<g clip-path="url(#' + id + 'c)" mask="url(#' + id + ')"><rect class="glare" x="0" y="0" width="56" height="' + H + '" fill="url(#' + id + 'g)"/></g></g></g>';
     s += '<g class="sw sw1"><path class="w w1" d="' + P.wave1 + '"/></g>';
     s += '<g class="sw sw2"><path class="w w2" d="' + P.wave2 + '"/></g>';
     if (variant !== 'mark') {
@@ -69,6 +85,7 @@
       this.svg = this.shadowRoot.querySelector('svg');
       var intro = this.getAttribute('intro') !== 'false';
       var idle = this.hasAttribute('idle');
+      if (this.hasAttribute('spin')) this.svg.classList.add('spin');
       if (idle) {
         this.svg.classList.add('idle');
         if (intro) this.svg.style.setProperty('--idle-delay', '1.9s');
