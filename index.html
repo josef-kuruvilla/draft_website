@@ -78,10 +78,6 @@ a { color: inherit; }
 .ph-sel { background: #EAF2FB; border-color: var(--blue); font-weight: 600; }
 .ph-sel i { background: var(--blue); border-color: var(--blue); box-shadow: inset 0 0 0 3.5px #EAF2FB; }
 .ph-btn { margin-top: 14px; padding: 12px; text-align: center; background: var(--blue); color: #fff; border-radius: 99px; font-size: .88rem; font-weight: 600; }
-.pop { animation: floaty 7s ease-in-out infinite; }
-@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
-.table-card.pop { animation: floaty-r 8s ease-in-out infinite; }
-@keyframes floaty-r { 0%,100% { transform: rotate(-4deg) translateY(0) } 50% { transform: rotate(-4deg) translateY(8px) } }
 
 /* statement */
 .statement { background: #000; color: #f5f5f7; padding: clamp(80px, 14vw, 170px) 0; text-align: center; }
@@ -149,7 +145,6 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 26px
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pop, .table-card.pop { animation: none; }
   .js .rv { opacity: 1; transform: none; transition: none; }
 }
 </style>
@@ -222,7 +217,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 26px
       <h2 class="h-lg" id="how-title">Three steps. No app to install.</h2>
     </div>
     <ol class="steps">
-      <li class="step rv"><div class="step-n">1</div><h3>Print a QR code</h3><p>Generate one in seconds. You don't need the business details yet, so you can print first and set it up later.</p></li>
+      <li class="step rv"><div class="step-n">1</div><h3>Get a QR code from us</h3><p>Get in touch with us and share your business details to place an order for your custom QR code.</p></li>
       <li class="step rv d1"><div class="step-n">2</div><h3>Customers tap their answers</h3><p>Five short questions about the food, service and atmosphere, all on one screen. No typing.</p></li>
       <li class="step rv d2"><div class="step-n">3</div><h3>They post it on Google</h3><p>Draft writes the review and copies it. Google Reviews opens, they paste it in, pick their stars and post.</p></li>
     </ol>
@@ -238,9 +233,8 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 26px
     <ul class="bento">
       <li class="tile wide blue rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>No app to install</h3><p>Customers scan with their phone camera and it opens in the browser. Nothing to download or sign in to.</p></li>
       <li class="tile wide rv d1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><h3>Written from real answers</h3><p>Every tap shapes the draft, good or bad. Draft doesn't hide unhappy customers or hold back criticism.</p></li>
-      <li class="tile rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><h3>Wording that varies</h3><p>Each answer draws from a bank of phrasings, so reviews don't all read the same.</p></li>
-      <li class="tile dark rv d1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17z"/></svg><h3>Editable before posting</h3><p>Customers change anything they like before they paste it into Google.</p></li>
-      <li class="tile rv d2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 14h2.5v2.5M20.5 14v.01M14 20.5h.01M17 20.5h3.5V18"/></svg><h3>Print now, set up later</h3><p>Create QR codes before you know the business details. The printed code keeps working.</p></li>
+      <li class="tile wide rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><h3>Unique wording every time</h3><p>AI drafts each review from scratch, so no two customers ever sound the same.</p></li>
+      <li class="tile wide dark rv d1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17z"/></svg><h3>Editable before posting</h3><p>Customers change anything they like before they paste it into Google.</p></li>
       <li class="tile full rv"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17v.01"/><circle cx="12" cy="12" r="9"/></svg><h3>Your own questions</h3><p>Use the standard questions or write different ones for each business, with the phrasing to match.</p></li>
     </ul>
   </div>
@@ -272,7 +266,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); padding: 26px
   <div class="wrap">
     <h2 class="h-lg rv" id="cta-title">Put your first scanner on the table.</h2>
     <p class="lede rv d1">Tell us about your business and we'll set up your QR codes.</p>
-    <a class="pill pill--lg rv d2" href="mailto:hello@draft.example?subject=I'd%20like%20a%20Draft%20scanner">Get in touch</a>
+    <a class="pill pill--lg rv d2" href="https://wa.me/916282704317?text=Hi%2C%20I%27d%20like%20a%20Draft%20QR%20code" target="_blank" rel="noopener">Get in touch</a>
   </div>
 </section>
 
